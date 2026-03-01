@@ -3,7 +3,7 @@
 
 set -e
 
-echo "🚀 Installing Heartbeat Monitor..."
+echo "Installing Heartbeat Monitor..."
 
 # Detect OS
 if [[ "$OSTYPE" == "darwin"* ]]; then
@@ -11,14 +11,14 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     OS="linux"
 else
-    echo "❌ Unsupported OS: $OSTYPE"
+    echo "   Unsupported OS: $OSTYPE"
     exit 1
 fi
 
 # Check if config exists
 CONFIG_FILE="$HOME/.heartbeat/config.json"
 if [ ! -f "$CONFIG_FILE" ]; then
-    echo "❌ Config not found. Run setup first:"
+    echo "   Config not found. Run setup first:"
     echo "   python3 heartbeat.py --setup"
     exit 1
 fi
@@ -43,7 +43,7 @@ chmod +x "$HEARTBEAT_PATH"
 INTERVAL=$(python3 -c "import json; print(json.load(open('$CONFIG_FILE'))['interval_seconds'])")
 
 if [ "$OS" == "macos" ]; then
-    echo "🍎 Installing macOS LaunchAgent..."
+    echo " Installing macOS LaunchAgent..."
     
     PLIST="$HOME/Library/LaunchAgents/com.heartbeat.monitor.plist"
     
@@ -86,12 +86,12 @@ PLIST
     launchctl unload "$PLIST" 2>/dev/null || true
     launchctl load "$PLIST"
     
-    echo "✅ LaunchAgent installed and started"
+    echo " LaunchAgent installed and started"
     echo ""
-    echo "📊 Status: launchctl list | grep heartbeat"
-    echo "📝 Logs: tail -f ~/.heartbeat/heartbeat.log"
-    echo "🛑 Stop: launchctl stop com.heartbeat.monitor"
-    echo "🔄 Restart: launchctl unload $PLIST && launchctl load $PLIST"
+    echo " Status: launchctl list | grep heartbeat"
+    echo " Logs: tail -f ~/.heartbeat/heartbeat.log"
+    echo " Stop: launchctl stop com.heartbeat.monitor"
+    echo " Restart: launchctl unload $PLIST && launchctl load $PLIST"
     
 elif [ "$OS" == "linux" ]; then
     echo "🐧 Installing systemd service..."
@@ -136,17 +136,16 @@ TIMER
     sudo systemctl enable heartbeat.timer
     sudo systemctl start heartbeat.timer
     
-    echo "✅ Systemd service installed and started"
+    echo " Systemd service installed and started"
     echo ""
-    echo "📊 Status: sudo systemctl status heartbeat.timer"
-    echo "📝 Logs: sudo journalctl -u heartbeat -f"
-    echo "🛑 Stop: sudo systemctl stop heartbeat.timer"
-    echo "🔄 Restart: sudo systemctl restart heartbeat.timer"
+    echo " Status: sudo systemctl status heartbeat.timer"
+    echo " Logs: sudo journalctl -u heartbeat -f"
+    echo " Stop: sudo systemctl stop heartbeat.timer"
+    echo " Restart: sudo systemctl restart heartbeat.timer"
 fi
 
 echo ""
-echo "✨ Installation complete!"
+echo " Installation complete!"
 echo ""
-echo "🧪 Test heartbeat:"
+echo " Test heartbeat:"
 echo "   python3 heartbeat.py --test"
-EOF

@@ -12,16 +12,34 @@ Lightweight system monitoring agent that sends device health metrics to AWS S3.
 
 ## Quick Start
 
-### 1. Install Dependencies
+### 1. Install Dependencies (MacOS or Linux)
+
+**Option A: System-wide install**
 ```bash
-pip3 install boto3 psutil
+pip3 install -r requirements.txt
+```
+
+**Option B: Virtual environment (recommended)**
+```bash
+python3 -m venv .hc-venv
+source .hc-venv/bin/activate
+pip3 install -r requirements.txt
 ```
 
 ### 2. Configure AWS Credentials
+You'll get this from the AWS IAM console.
 ```bash
 aws configure
 # Enter your AWS Access Key, Secret Key, and Region
 ```
+#### If you don't already have AWS CLI tools setup, you'll need to install them
+
+MacOS  with homebrew
+```
+brew install awscli
+```
+
+Instructions for AWS CLI on Mac/Windows/Linux available [here](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 
 ### 3. Run Setup
 ```bash
@@ -33,6 +51,14 @@ python3 heartbeat.py --setup
 - Device ID (default: your hostname)
 - AWS Region (default: `us-east-1`)
 - Heartbeat interval (default: `60` seconds)
+
+Tip: For hostname you can open the python interpreter as follows to see what your current system hostname is.
+```
+python3
+>>> import socket
+>>> socket.gethostname
+Machine-Name.local
+```
 
 ### 4. Test It
 ```bash
@@ -120,8 +146,9 @@ python3 heartbeat.py --setup
 
 ### Permission errors on macOS
 ```bash
-pip3 install boto3 psutil --break-system-packages
+pip3 install -r requirements.txt --break-system-packages
 ```
+Or use a virtual environment (Option B above) to avoid this entirely.
 
 ### Service not starting
 
