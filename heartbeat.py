@@ -117,6 +117,7 @@ def send_heartbeat(config, test_mode=False):
         return False
 
 def main():
+    global CONFIG_FILE
     parser = argparse.ArgumentParser(
         description='Device Heartbeat Monitor Client'
     )
@@ -140,7 +141,6 @@ def main():
     
     # Override config file location if specified
     if args.config:
-        global CONFIG_FILE
         CONFIG_FILE = Path(args.config)
     
     # Run setup wizard
